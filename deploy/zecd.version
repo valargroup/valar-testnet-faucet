@@ -2,4 +2,4 @@
 # linux-amd64 tarball's hash from that release's SHA256SUMS; install.sh refuses any
 # download that does not match it. Bump both together.
 ZECD_VERSION=0.12.0-rc1
-ZECD_SHA256=d74969e4be7133f4c0055713adb77b5af9038a3ba82e316b46ffb9691453f4bc
+ZECD_SHA256=e32e5d52d5f36063f2f702b6a80af026f32d5d0e64f71c360f0340d7ad6df6be
