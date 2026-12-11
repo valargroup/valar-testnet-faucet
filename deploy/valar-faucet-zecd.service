@@ -20,6 +20,9 @@ Nice=10
 MemoryMax=3G
 # zecd mlocks the decrypted seed so it never reaches swap.
 LimitMEMLOCK=64M
+# SQLite spills big sorts to temp files, and listtransactions sorts the whole history
+# (about 4 GB of temp on this wallet). PrivateTmp would put them on the small root disk.
+Environment=SQLITE_TMPDIR=/mnt/data/valar-faucet/zecd-tmp
 
 NoNewPrivileges=yes
 ProtectSystem=strict
@@ -34,7 +37,7 @@ RestrictNamespaces=yes
 LockPersonality=yes
 SystemCallArchitectures=native
 CapabilityBoundingSet=
-ReadWritePaths=/mnt/data/valar-faucet/zecd
+ReadWritePaths=/mnt/data/valar-faucet/zecd /mnt/data/valar-faucet/zecd-tmp
 
 [Install]
 WantedBy=multi-user.target

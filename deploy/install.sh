@@ -57,7 +57,7 @@ done
 [[ -d /mnt/data ]] || die "/mnt/data is not mounted"
 install -d -m 755 "$ROOT" "$ROOT/releases" "$ROOT/zecd" "$DATA" /etc/caddy/conf.d
 install -d -m 750 -o root -g valar-zecd "$ETC"
-install -d -m 700 -o valar-zecd -g valar-zecd "$DATA/zecd"
+install -d -m 700 -o valar-zecd -g valar-zecd "$DATA/zecd" "$DATA/zecd-tmp"
 install -d -m 700 -o valar-faucet -g valar-faucet "$DATA/app"
 
 if [[ ! -s $ETC/zecd-rpc.password ]]; then
