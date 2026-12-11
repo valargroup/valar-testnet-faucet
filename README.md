@@ -8,7 +8,7 @@ This faucet hands out testnet ZEC (TAZ) on the public Zcash testnet:
 - Each address can receive a payout once per 24 hours.
 - A global cap of 18.75 TAZ (150 payouts) per 24 hours stops a botnet from draining the wallet.
 
-Payouts come from a [zecd](https://github.com/zecrocks/zecd) wallet. zecd syncs from, and broadcasts through, the archive `zakurad` on `zakura-testnet-1`. Each payout is also pushed straight to every Zakura testnet node with `sendrawtransaction`, so it doesn't have to wait for gossip.
+Payouts come from a [zecd](https://github.com/valargroup/zecd) wallet. zecd syncs from, and broadcasts through, the archive `zakurad` on `zakura-testnet-1`. Each payout is also pushed straight to every Zakura testnet node with `sendrawtransaction`, so it doesn't have to wait for gossip.
 
 ```
 browser ─https─► Caddy (X-Real-IP) ─► valar-faucet :8093 ─► zecd :18890 ─► zakurad :18232
@@ -128,11 +128,15 @@ The faucet runs on **zakura-testnet-1** (167.99.103.111, DO project `zakura-test
 
 If a fleet deploy ever installs a Caddyfile without that line, the faucet drops off the public hostname. `install.sh` warns when this happens, and the deploy's public health check fails.
 
-### NU7 readiness
+### Network upgrades
 
-The pinned zecd 0.9.0-rc1 release uses Zakura Common 2.2.0 and schedules public
-Testnet NU7 at height 4,465,026 with branch ID `77190ad9`. The older 0.8.1
-release does not schedule this activation. The faucet API also allows the
+The pinned zecd 0.12.0-rc2 release schedules public Testnet NU8 at height
+4,726,000 with branch ID `42e13092`. Releases before 0.12.0-rc1 stop syncing
+Testnet at that height, and the first start on 0.12 migrates the wallet database.
+After NU8 the faucet can't pay Sapling-only (`ztestsapling…`) addresses, because
+ZIP 219 closes the Sapling pool to deposits. Post-quantum transparent (`tutest…`)
+addresses take only a v7 payment after NU8, which zecd builds from the wallet's
+Ironwood notes since 0.12.0-rc2. The faucet API also allows the
 `https://zakura.com` dashboard origin on its three API routes; other origins do
 not receive CORS permission. Payout limits and wallet ownership checks apply
 unchanged.
@@ -148,7 +152,7 @@ pre-upgrade database copy; do not run the old binary against a migrated database
 
 After upgrading, verify the service version, wallet balance and advancing scan
 height, API readiness, an actual claim, and cross-origin preflight from
-`https://zakura.com`. A real post-activation v6 payout must be checked after
+`https://zakura.com`. A real post-activation payout must be checked after
 activation; pre-activation claims cannot establish that result.
 
 ### Wallet
@@ -187,6 +191,15 @@ rpc z_waitforoperation '["<opid>", 300]'
 ```
 
 Shielded funds become spendable after `[spend] trusted_confirmations` (3) blocks.
+
+### Consolidating small notes
+
+zecd spends the oldest notes first and caps a transaction at 50 Orchard actions (`[spend] orchard_action_limit`). When thousands of small change notes come first, a payout needs more inputs than that and every claim fails with `-8`. Merge them into the wallet's own address, up to 50 notes per transaction, and rerun until `remainingNotes` reaches 0:
+
+```sh
+rpc z_mergetoaddress "[[\"ANY_ORCHARD\"], \"$to\"]"   # -> {"opid": ..., "remainingNotes": ...}
+rpc z_waitforoperation '["<opid>", 600]'
+```
 
 ### Funding
 
