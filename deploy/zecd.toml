@@ -1,6 +1,6 @@
 # zecd configuration for the Valar testnet faucet wallet.
 # Installed to /etc/valar-faucet/zecd.toml by deploy/install.sh; edit here, not on the host.
-# Reference: https://github.com/zecrocks/zecd/blob/main/zecd.example.toml
+# Reference: https://github.com/valargroup/zecd/blob/main/zecd.example.toml
 
 network = "test"
 datadir = "/mnt/data/valar-faucet/zecd"
@@ -38,8 +38,10 @@ allowed_methods = [
   "listtransactions",
   "getrpcinfo",
   "uptime",
-  # Operator-driven shielding of the miner's transparent coinbase (see README).
+  # Operator-driven shielding of the miner's transparent coinbase and consolidation of
+  # small notes (see README).
   "z_shieldcoinbase",
+  "z_mergetoaddress",
   "z_getoperationstatus",
   "z_getoperationresult",
   "z_waitforoperation",

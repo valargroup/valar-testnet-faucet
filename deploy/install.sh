@@ -71,7 +71,7 @@ chmod 640 "$ETC/zecd-rpc.password"
 # ---------------------------------------------------------------- 2. zecd binary
 ZECD_VERSION=$(sed -n 's/^ZECD_VERSION=//p' "$REL/deploy/zecd.version")
 ZECD_SHA256=$(sed -n 's/^ZECD_SHA256=//p' "$REL/deploy/zecd.version")
-[[ $ZECD_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "bad ZECD_VERSION '$ZECD_VERSION'"
+[[ $ZECD_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$ ]] || die "bad ZECD_VERSION '$ZECD_VERSION'"
 [[ $ZECD_SHA256 =~ ^[0-9a-f]{64}$ ]] || die "bad ZECD_SHA256"
 ZECD_DIR=$ROOT/zecd/$ZECD_VERSION
 zecd_changed=0
@@ -82,7 +82,7 @@ if [[ ! -x $ZECD_DIR/zecd ]]; then
 	tarball=zecd-$ZECD_VERSION-linux-amd64.tar.gz
 	log "downloading zecd $ZECD_VERSION"
 	curl -fsSL --retry 3 -o "$tmp/$tarball" \
-		"https://github.com/zecrocks/zecd/releases/download/v$ZECD_VERSION/$tarball"
+		"https://github.com/valargroup/zecd/releases/download/v$ZECD_VERSION/$tarball"
 	echo "$ZECD_SHA256  $tmp/$tarball" | sha256sum -c --quiet - || die "zecd checksum mismatch"
 	tar -xzf "$tmp/$tarball" -C "$tmp"
 	install -d -m 755 "$ZECD_DIR"
