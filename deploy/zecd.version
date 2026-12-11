@@ -1,5 +1,5 @@
 # Pinned zecd release (https://github.com/valargroup/zecd/releases). ZECD_SHA256 is the
 # linux-amd64 tarball's hash from that release's SHA256SUMS; install.sh refuses any
 # download that does not match it. Bump both together.
-ZECD_VERSION=0.12.0-rc1
-ZECD_SHA256=e32e5d52d5f36063f2f702b6a80af026f32d5d0e64f71c360f0340d7ad6df6be
+ZECD_VERSION=0.12.0-rc2
+ZECD_SHA256=49347b4f80bb8d92b96c380fa0e3ba8afc81c2c49367ef1e0e08f1e649880c66

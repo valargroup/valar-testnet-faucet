@@ -130,11 +130,13 @@ If a fleet deploy ever installs a Caddyfile without that line, the faucet drops 
 
 ### Network upgrades
 
-The pinned zecd 0.12.0-rc1 release schedules public Testnet NU8 at height
-4,726,000 with branch ID `42e13092`. Earlier releases stop syncing Testnet at that
-height, and its first start migrates the wallet database. After NU8 the faucet
-can't pay Sapling-only (`ztestsapling…`) addresses, because ZIP 219 closes the
-Sapling pool to deposits. The faucet API also allows the
+The pinned zecd 0.12.0-rc2 release schedules public Testnet NU8 at height
+4,726,000 with branch ID `42e13092`. Releases before 0.12.0-rc1 stop syncing
+Testnet at that height, and the first start on 0.12 migrates the wallet database.
+After NU8 the faucet can't pay Sapling-only (`ztestsapling…`) addresses, because
+ZIP 219 closes the Sapling pool to deposits. Post-quantum transparent (`tutest…`)
+addresses take only a v7 payment after NU8, which zecd builds from the wallet's
+Ironwood notes since 0.12.0-rc2. The faucet API also allows the
 `https://zakura.com` dashboard origin on its three API routes; other origins do
 not receive CORS permission. Payout limits and wallet ownership checks apply
 unchanged.
