@@ -109,6 +109,7 @@ The faucet runs on **zakura-testnet-1** (167.99.103.111, DO project `zakura-test
 | `/etc/valar-faucet/zecd.toml` | zecd config |
 | `/etc/valar-faucet/zecd-rpc.password` | RPC password, `root:valar-zecd 0640`, host-local |
 | `/mnt/data/valar-faucet/zecd` | Wallet (`valar-zecd`) |
+| `/mnt/data/valar-faucet/zecd-tmp` | zecd's SQLite temp files, kept off the small root disk (`valar-zecd`) |
 | `/mnt/data/valar-faucet/app/faucet.db` | Claims database (`valar-faucet`) |
 | `/etc/caddy/conf.d/valar-faucet.caddy` | Site block, imported by the managed Caddyfile |
 
